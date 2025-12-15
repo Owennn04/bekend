@@ -7,10 +7,10 @@ import { AlarmController } from "../controllers/alarm-controller";
 
 export const apiRouter = express.Router();
 
-apiRouter.use(authMiddleware);
+apiRouter.use(authMiddleware); // Untuk cek authentication sebelum masuk ke route berikutnya
 
 // Auth Logout
-apiRouter.delete('/api/users/logout', AuthController.logout);
+apiRouter.delete('/api/users/logout', AuthController.logout); // Logout Route
 
 // Finance Routes
 apiRouter.post('/api/finance', FinanceController.create);
@@ -23,7 +23,7 @@ apiRouter.patch('/api/todos/:id/toggle', TodoController.toggle);
 apiRouter.delete('/api/todos/:id', TodoController.remove);
 
 // Alarm Routes
-apiRouter.post('/api/alarms', AlarmController.create);
-apiRouter.get('/api/alarms', AlarmController.list);
-apiRouter.patch('/api/alarms/:id/toggle', AlarmController.toggle); // Body: { isActive: boolean }
-apiRouter.delete('/api/alarms/:id', AlarmController.remove);
+apiRouter.post('/api/alarms', AlarmController.create); // Create Alarm
+apiRouter.get('/api/alarms', AlarmController.list); // List Alarms
+apiRouter.patch('/api/alarms/:id/toggle', AlarmController.toggle); // Body: { isActive: boolean } , Status aktif/non-aktif alarm
+apiRouter.delete('/api/alarms/:id', AlarmController.remove); // Delete Alarm
