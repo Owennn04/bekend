@@ -5,12 +5,12 @@ import { User } from "@prisma/client";
 import { ResponseError } from "../error/response-error";
 
 export class AlarmService {
-    static async create(user: User, request: any) {
-        const req = Validation.validate(AlarmValidation.CREATE, request);
+    static async create(user: User, request: any) { // Membuat alarm baru
+        const req = Validation.validate(AlarmValidation.CREATE, request); // Validasi request menggunakan AlarmValidation
 
-        return await prismaClient.alarm.create({
+        return await prismaClient.alarm.create({ 
             data: {
-                time: req.time,
+                time: req.time, // 
                 label: req.label ?? "Alarm",
                 days: req.days,
                 isActive: req.isActive ?? true,

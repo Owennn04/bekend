@@ -4,32 +4,32 @@ import { UserRequest } from "../middlewares/user-request";
 
 export class AlarmController {
     static async create(req: UserRequest, res: Response, next: NextFunction) {
-        try {
-            const result = await AlarmService.create(req.user!, req.body);
-            res.status(200).json({ data: result });
-        } catch (e) { next(e); }
+        try { // Jika Berhasil
+            const result = await AlarmService.create(req.user!, req.body); // Menunggu hasil dari service
+            res.status(200).json({ data: result }); // Respon dengan data hasil 
+        } catch (e) { next(e); } // Jika error, lempar ke middleware error
     }
 
     static async list(req: UserRequest, res: Response, next: NextFunction) {
-        try {
-            const result = await AlarmService.list(req.user!);
-            res.status(200).json({ data: result });
-        } catch (e) { next(e); }
+        try { // Jika Berhasil untuk mendapatkan list alarm
+            const result = await AlarmService.list(req.user!); // Menunggu hasil dari service
+            res.status(200).json({ data: result }); // Respon dengan data hasil
+        } catch (e) { next(e); } // Jika error, lempar ke middleware error
     }
 
     static async toggle(req: UserRequest, res: Response, next: NextFunction) {
         try {
-            const alarmId = parseInt(req.params.id);
-            const result = await AlarmService.toggle(req.user!, { id: alarmId, ...req.body });
+            const alarmId = parseInt(req.params.id); // Ambil ID dari parameter lalu di parse ke integer
+            const result = await AlarmService.toggle(req.user!, { id: alarmId, ...req.body }); // Panggil service toggle
             res.status(200).json({ data: result });
         } catch (e) { next(e); }
     }
 
     static async remove(req: UserRequest, res: Response, next: NextFunction) {
         try {
-            const alarmId = parseInt(req.params.id);
-            await AlarmService.remove(req.user!, alarmId);
-            res.status(200).json({ data: "OK" });
-        } catch (e) { next(e); }
+            const alarmId = parseInt(req.params.id); // Ambil ID dari parameter lalu di parse ke integer
+            await AlarmService.remove(req.user!, alarmId); // Panggil service remove
+            res.status(200).json({ data: "OK" }); // Respon OK jika berhasil
+        } catch (e) { next(e); } 
     }
 }

@@ -12,11 +12,11 @@ const port = process.env.PORT || 3000;
 
 // Setup Middleware
 app.use(cors()); // Agar Android Emulator (10.0.2.2) bisa akses
-app.use(express.json());
+app.use(express.json()); // Untuk parsing JSON body
 
 // Setup Routes
-app.use(publicRouter);
-app.use(apiRouter);
+app.use(publicRouter); // Untuk route public (register, login)
+app.use(apiRouter); // Untuk route yang butuh authentication
 
 // Error Middleware (Harus paling bawah)
 app.use(errorMiddleware);
